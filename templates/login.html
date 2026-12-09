@@ -1,223 +1,184 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#06070d">
-<title>Jihad X Glory — Sign In</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JXE — Admin Panel</title>
 <style>
-:root{
-  --bg:#06070d;--surface:#0e1120;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);
-  --text:#f2f4ff;--dim:#a4abc8;--muted:#6f7798;
-  --violet:#8b5cf6;--indigo:#6366f1;--cyan:#22d3ee;--gold:#f5c451;--red:#fb7185;
-  --grad:linear-gradient(110deg,#7c3aed 0%,#5b5bf0 50%,#0ea5e9 100%);
-}
-*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-html,body{min-height:100%;background:var(--bg);color:var(--text)}
-body{
-  min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;
-  padding:max(20px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom));
-  background:
-    radial-gradient(ellipse 60% 50% at 15% 0%,rgba(139,92,246,.28),transparent 60%),
-    radial-gradient(ellipse 55% 45% at 90% 100%,rgba(34,211,238,.18),transparent 60%),
-    radial-gradient(ellipse 40% 30% at 85% 10%,rgba(245,196,81,.07),transparent 60%),
-    #06070d;
-  overflow-x:hidden;
-}
-.orb{position:fixed;border-radius:50%;filter:blur(70px);opacity:.5;pointer-events:none;z-index:0;animation:float 14s ease-in-out infinite alternate}
-.orb.a{width:280px;height:280px;background:#7c3aed;top:-80px;left:-80px}
-.orb.b{width:260px;height:260px;background:#0ea5e9;bottom:-90px;right:-70px;animation-delay:-6s}
-@keyframes float{from{transform:translate(0,0)}to{transform:translate(30px,24px)}}
-
-.card{
-  position:relative;z-index:1;width:100%;max-width:420px;padding:34px 30px 26px;border-radius:26px;
-  background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
-  border:1px solid var(--line2);
-  box-shadow:0 40px 100px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.12);
-  -webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);
-  animation:rise .6s cubic-bezier(.2,.8,.2,1) both;
-}
-.card:before{content:"";position:absolute;left:28px;right:28px;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(139,92,246,.9),rgba(34,211,238,.9),transparent)}
-@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
-
-.logo-row{display:flex;align-items:center;gap:14px;margin-bottom:24px}
-.logo-box{
-  width:56px;height:56px;border-radius:16px;flex-shrink:0;position:relative;overflow:hidden;
-  display:grid;place-items:center;background:var(--grad);color:#fff;
-  font:900 18px Orbitron,sans-serif;letter-spacing:1px;box-shadow:0 10px 32px rgba(99,102,241,.45);
-}
-.logo-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#07080f}
-.brand-name{font:900 20px Orbitron,sans-serif;letter-spacing:1.5px;color:#fff;line-height:1.15}
-.brand-name b{background:linear-gradient(110deg,#f5c451,#fde68a);-webkit-background-clip:text;background-clip:text;color:transparent}
-.brand-sub{color:var(--muted);font-size:10px;letter-spacing:2.4px;text-transform:uppercase;font-weight:700;margin-top:5px}
-
-.welcome{margin-bottom:20px}
-.welcome h1{font-size:21px;font-weight:800;letter-spacing:-.2px}
-.welcome p{margin-top:5px;color:var(--dim);font-size:13px;line-height:1.5}
-
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border-radius:14px;background:rgba(0,0,0,.35);border:1px solid var(--line);margin-bottom:20px}
-.tab{height:42px;border:0;border-radius:10px;background:transparent;color:var(--dim);font:800 11.5px Inter;letter-spacing:1.3px;text-transform:uppercase;cursor:pointer;transition:.2s}
-.tab:hover{color:#fff;background:rgba(255,255,255,.06)}
-.tab.active{color:#fff;background:var(--grad);box-shadow:0 6px 20px rgba(99,102,241,.4)}
-
-.field{position:relative;margin-bottom:12px}
-.field>i.ic{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:14px;pointer-events:none;transition:.2s}
-.field input{
-  width:100%;height:50px;padding:0 46px 0 44px;border-radius:13px;border:1px solid var(--line2);
-  background:rgba(6,7,13,.6);color:#fff;font-size:15px;outline:none;transition:.2s;
-}
-.field input::placeholder{color:#59617f}
-.field input:focus{border-color:var(--violet);box-shadow:0 0 0 4px rgba(139,92,246,.16);background:rgba(6,7,13,.85)}
-.field input:focus+.ic,.field:focus-within>i.ic{color:var(--cyan)}
-.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;border-radius:10px;background:transparent;color:var(--muted);cursor:pointer;font-size:14px}
-.eye:hover{color:#fff;background:rgba(255,255,255,.07)}
-#confirm-field{display:none}
-
-.err{min-height:20px;margin:6px 0 2px;text-align:center;color:var(--red);font-size:12.5px;font-weight:700}
-.btn{
-  width:100%;height:52px;border:0;border-radius:14px;cursor:pointer;color:#fff;background:var(--grad);
-  font:900 13px Inter;letter-spacing:1.6px;text-transform:uppercase;
-  box-shadow:0 14px 34px rgba(99,102,241,.38);transition:.2s;display:flex;align-items:center;justify-content:center;gap:9px;
-}
-.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 18px 42px rgba(99,102,241,.5);filter:brightness(1.07)}
-.btn:active:not(:disabled){transform:scale(.985)}
-.btn:disabled{opacity:.75;cursor:wait}
-
-.perks{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
-.perk{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--dim);font-weight:600}
-.perk i{color:var(--gold);font-size:11px}
-.foot{margin-top:14px;text-align:center;color:var(--muted);font-size:9.5px;letter-spacing:2.2px;text-transform:uppercase;font-weight:700}
-
-@media(max-width:480px){
-  .card{padding:28px 20px 22px;border-radius:22px}
-  .brand-name{font-size:17px}
-  .logo-box{width:50px;height:50px}
-  .welcome h1{font-size:19px}
-}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #0f0c29; color: #e0e0e0; padding: 20px; }
+  .container { max-width: 1400px; margin: 0 auto; }
+  header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px; background: rgba(255,255,255,0.05);
+    border-radius: 16px; margin-bottom: 20px;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  h1 {
+    font-size: 24px;
+    background: linear-gradient(90deg, #ff6b6b, #ffd43b);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .panel {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px; padding: 20px; margin-bottom: 20px;
+  }
+  h2 { font-size: 17px; margin-bottom: 14px; }
+  button {
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+    color: #fff; padding: 7px 14px; border-radius: 8px; cursor: pointer; font-size: 13px;
+  }
+  button:hover { background: rgba(255,255,255,0.2); }
+  button.danger { background: rgba(255,107,107,0.2); border-color: #ff6b6b; color: #ff6b6b; }
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+  .stat {
+    background: rgba(255,255,255,0.04); border-radius: 10px; padding: 14px;
+    text-align: center;
+  }
+  .stat-num { font-size: 24px; font-weight: 700; color: #4facfe; }
+  .stat-lbl { font-size: 11px; color: #888; text-transform: uppercase; letter-spacing: 1px; }
+  .log {
+    background: #000; border-radius: 8px; padding: 12px;
+    font-family: monospace; font-size: 12px; max-height: 300px;
+    overflow-y: auto; color: #0f0;
+  }
+  .log-line { margin-bottom: 2px; }
+  .log-err { color: #ff6b6b; }
+  .log-ok { color: #51cf66; }
+  .log-warn { color: #ffd43b; }
+  .acc-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 13px;
+  }
 </style>
 </head>
 <body>
-<div class="orb a"></div><div class="orb b"></div>
-
-<div class="card">
-  <div class="logo-row">
-    <div class="logo-box">JX<img src="../assets/guild-emblem.png" alt="" onerror="this.remove()"></div>
+<div class="container">
+  <header>
+    <h1>⚡ JXE ADMIN</h1>
     <div>
-      <div class="brand-name">JIHAD <b>X</b> GLORY</div>
-      <div class="brand-sub">Bot Control Panel</div>
+      <span id="adminname" style="color:#ccc;font-size:13px;margin-right:12px;"></span>
+      <button onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <div class="panel">
+    <h2>📊 System Stats</h2>
+    <div class="stat-grid">
+      <div class="stat"><div class="stat-num" id="s-accounts">0</div><div class="stat-lbl">Accounts</div></div>
+      <div class="stat"><div class="stat-num" id="s-online">0</div><div class="stat-lbl">Online</div></div>
+      <div class="stat"><div class="stat-num" id="s-matches">0</div><div class="stat-lbl">Matches</div></div>
+      <div class="stat"><div class="stat-num" id="s-active">0</div><div class="stat-lbl">Active</div></div>
+      <div class="stat"><div class="stat-num" id="s-glory">0</div><div class="stat-lbl">Glory</div></div>
+      <div class="stat"><div class="stat-num" id="s-uptime">0</div><div class="stat-lbl">Uptime</div></div>
     </div>
   </div>
 
-  <div class="welcome">
-    <h1 id="wl-title">Welcome back</h1>
-    <p id="wl-sub">Sign in to manage your squads and glory.</p>
+  <div class="panel">
+    <h2>🎮 Accounts</h2>
+    <div style="display:flex;gap:10px;margin-bottom:12px;">
+      <button onclick="pauseAll()">Pause All</button>
+      <button onclick="loadAccounts()">Refresh</button>
+    </div>
+    <div id="accounts"><div style="color:#666;padding:20px;text-align:center;">Loading...</div></div>
   </div>
 
-  <div class="tabs">
-    <button class="tab active" type="button" onclick="switchTab('login',this)">Login</button>
-    <button class="tab" type="button" onclick="switchTab('register',this)">Sign Up</button>
+  <div class="panel">
+    <h2>📜 Live Logs</h2>
+    <div style="margin-bottom:10px;">
+      <button onclick="clearLogs()">Clear</button>
+    </div>
+    <div class="log" id="logs"></div>
   </div>
-
-  <form onsubmit="submitForm(event)" novalidate>
-    <div class="field"><i class="ic fa-solid fa-user"></i>
-      <input id="username" type="text" placeholder="Username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
-    </div>
-    <div class="field"><i class="ic fa-solid fa-lock"></i>
-      <input id="password" type="password" placeholder="Password" autocomplete="current-password" required>
-      <button class="eye" type="button" aria-label="Show password" onclick="toggleEye('password',this)"><i class="fa-regular fa-eye"></i></button>
-    </div>
-    <div class="field" id="confirm-field"><i class="ic fa-solid fa-shield-halved"></i>
-      <input id="confirm" type="password" placeholder="Confirm Password" autocomplete="new-password">
-      <button class="eye" type="button" aria-label="Show password" onclick="toggleEye('confirm',this)"><i class="fa-regular fa-eye"></i></button>
-    </div>
-    <div id="err" class="err" role="alert"></div>
-    <button class="btn" type="submit" id="submit-btn"><i class="fa-solid fa-right-to-bracket"></i> Sign In</button>
-  </form>
-
-  <div class="perks">
-    <span class="perk"><i class="fa-solid fa-bolt"></i>Auto Glory</span>
-    <span class="perk"><i class="fa-solid fa-shield-halved"></i>Secure</span>
-    <span class="perk"><i class="fa-solid fa-headset"></i>24/7 Support</span>
-  </div>
-  <div class="foot">Jihad X · BR Rank Glory System</div>
 </div>
 
 <script>
-let mode = "login";
-let busy = false;
-
-function btnHtml(){
-  return mode === "login"
-    ? '<i class="fa-solid fa-right-to-bracket"></i> Sign In'
-    : '<i class="fa-solid fa-user-plus"></i> Create Account';
+async function loadMe() {
+  const r = await fetch('/api/me');
+  const d = await r.json();
+  if (!d.ok || !d.is_admin) { location.href = '/login'; return; }
+  document.getElementById('adminname').textContent = d.username + ' (admin)';
 }
 
-function switchTab(m, btn){
-  mode = m;
-  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-  btn.classList.add("active");
-  document.getElementById("submit-btn").innerHTML = btnHtml();
-  document.getElementById("confirm-field").style.display = m === "register" ? "block" : "none";
-  document.getElementById("password").autocomplete = m === "login" ? "current-password" : "new-password";
-  document.getElementById("wl-title").innerText = m === "login" ? "Welcome back" : "Create your account";
-  document.getElementById("wl-sub").innerText = m === "login"
-    ? "Sign in to manage your squads and glory."
-    : "Join Jihad X Glory and launch your first squad.";
-  document.getElementById("err").innerText = "";
-  document.getElementById("confirm").value = "";
-}
+async function loadStats() {
+  const r = await fetch('/api/stats');
+  const d = await r.json();
+  document.getElementById('s-accounts').textContent = d.total_accounts || 0;
+  document.getElementById('s-online').textContent = d.total_online || 0;
+  document.getElementById('s-matches').textContent = d.total_matches || 0;
+  document.getElementById('s-active').textContent = d.total_active_matches || 0;
+  document.getElementById('s-glory').textContent = d.total_glory || 0;
+  const up = d.uptime || 0;
+  const h = Math.floor(up/3600), m = Math.floor((up%3600)/60);
+  document.getElementById('s-uptime').textContent = `${h}h${m}m`;
 
-function toggleEye(id, btn){
-  const inp = document.getElementById(id);
-  const show = inp.type === "password";
-  inp.type = show ? "text" : "password";
-  btn.innerHTML = '<i class="fa-regular ' + (show ? "fa-eye-slash" : "fa-eye") + '"></i>';
-}
-
-async function submitForm(e){
-  e.preventDefault();
-  if(busy) return;
-  const username = document.getElementById("username").value.trim();
-  const password = document.getElementById("password").value;
-  const err = document.getElementById("err");
-  const btn = document.getElementById("submit-btn");
-  err.innerText = "";
-
-  if(!username || !password){ err.innerText = "Enter username and password"; return; }
-  if(mode === "register"){
-    const confirm = document.getElementById("confirm").value;
-    if(password !== confirm){ err.innerText = "❌ Password doesn't match!"; return; }
+  const box = document.getElementById('accounts');
+  const accs = d.accounts || [];
+  if (accs.length === 0) {
+    box.innerHTML = '<div style="color:#666;text-align:center;padding:20px;">No accounts</div>';
+  } else {
+    box.innerHTML = accs.map(a => `
+      <div class="acc-row">
+        <span>${a.nickname} <span style="color:#666">(${a.uid})</span></span>
+        <span style="color:#4facfe">${a.status}</span>
+        <span style="color:#888">M:${a.matches_played||0}</span>
+        <span>
+          <button onclick="togglePause('${a.uid}')">${a.is_paused?'Resume':'Pause'}</button>
+          <button class="danger" onclick="delAcc('${a.uid}')">Del</button>
+        </span>
+      </div>
+    `).join('');
   }
 
-  busy = true; btn.disabled = true;
-  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Please wait';
-  try{
-    const r = await fetch("/api/auth/" + mode, {
-      method:"POST", headers:{"Content-Type":"application/json"},
-      body: JSON.stringify({username, password})
-    });
-    const d = await r.json();
-    if(d.ok){
-      if(mode === "register"){
-        const r2 = await fetch("/api/auth/login", {
-          method:"POST", headers:{"Content-Type":"application/json"},
-          body: JSON.stringify({username, password})
-        });
-        const d2 = await r2.json();
-        if(d2.ok){ location.href = "/dashboard"; return; }
-      } else {
-        location.href = "/dashboard"; return;
-      }
-    }
-    err.innerText = d.error || "Failed";
-  }catch(ex){
-    err.innerText = "Network error";
-  }
-  busy = false; btn.disabled = false; btn.innerHTML = btnHtml();
+  const lb = document.getElementById('logs');
+  const logs = d.logs || [];
+  lb.innerHTML = logs.slice(-100).map(l => {
+    const cls = l.level === 'error' ? 'log-err' : (l.level === 'success' ? 'log-ok' : (l.level === 'warning' ? 'log-warn' : ''));
+    return `<div class="log-line ${cls}">[${l.time}] ${escapeHtml(l.message)}</div>`;
+  }).join('');
+  lb.scrollTop = lb.scrollHeight;
 }
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+}
+
+async function togglePause(uid) {
+  await fetch('/api/account/pause', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({uid})
+  });
+  loadStats();
+}
+
+async function delAcc(uid) {
+  if (!confirm('Delete account ' + uid + '?')) return;
+  await fetch('/api/account/delete', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({uid})
+  });
+  loadStats();
+}
+
+async function pauseAll() {
+  await fetch('/api/account/pause_all', {method:'POST'});
+  loadStats();
+}
+
+async function clearLogs() {
+  await fetch('/api/logs/clear', {method:'POST'});
+  loadStats();
+}
+
+async function logout() {
+  await fetch('/api/logout', {method:'POST'});
+  location.href = '/login';
+}
+
+loadMe();
+loadStats();
+setInterval(loadStats, 3000);
 </script>
 </body>
 </html>
