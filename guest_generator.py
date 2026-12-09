@@ -68,9 +68,9 @@ class Config:
         "SAC": "es", "LK": "en", "VN": "vi", "BR": "pt", "NA": "en"
     }
 
-    BRAND = "JXE"
-    PASSWORD_PREFIX = "JXE"
-    NICK_PREFIX = "JXE"
+    BRAND = "JIHAD"
+    PASSWORD_PREFIX = "JIHAD"
+    NICK_PREFIX = "JIHAD"
 
 
 # Regional IP pools for authentic MajorLogin registration
