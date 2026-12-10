@@ -1,216 +1,507 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JXE GLORY — Sign In</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b10">
+<title>JIHAD X GLORY • Control Center</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,sans-serif}
-html,body{min-height:100%;background:#0a0a0a;color:#eee}
-body{
+:root {
+    --bg:#090b10;
+    --panel:#11151e;
+    --border:rgba(255,255,255,.09);
+    --text:#f1f5f9;
+    --muted:#8993a5;
+    --accent:#a78bfa;
+    --green:#34d399;
+    --red:#fb7185;
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body {
+    min-height:100vh;
     background:
-        radial-gradient(ellipse 80% 60% at 20% 0%, rgba(255,184,77,.10), transparent 55%),
-        radial-gradient(ellipse 70% 50% at 80% 100%, rgba(124,255,74,.06), transparent 55%),
-        #050505;
-    min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;
+        radial-gradient(circle at 15% 15%,rgba(99,102,241,.17),transparent 35%),
+        radial-gradient(circle at 85% 85%,rgba(168,85,247,.14),transparent 35%),
+        var(--bg);
+    color:var(--text);
+    font-family:Inter,sans-serif;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:22px;
 }
-.card{
-    width:100%;max-width:400px;padding:36px 30px;border-radius:18px;
-    background:linear-gradient(180deg,#141414,#0b0b0b);
-    border:1px solid #1f1f1f;
-    box-shadow:0 30px 80px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.02);
+
+.container {
+    width:100%;
+    max-width:430px;
 }
-.logo-row{display:flex;align-items:center;gap:12px;margin-bottom:26px}
-.logo-box{
-    width:52px;height:52px;border-radius:14px;
-    background:linear-gradient(135deg,#ffb84d,#ff8c00);
-    display:flex;align-items:center;justify-content:center;
-    font-size:24px;color:#000;box-shadow:0 0 30px rgba(255,184,77,.4);
+
+.brand {
+    text-align:center;
+    margin-bottom:30px;
 }
-.brand-name{font-family:Orbitron,sans-serif;font-size:20px;font-weight:900;letter-spacing:2px;color:#fff}
-.brand-sub{color:#666;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-top:3px}
-.tabs{display:flex;gap:6px;padding:4px;border-radius:12px;background:#0a0a0a;border:1px solid #1a1a1a;margin-bottom:20px}
-.tab{flex:1;padding:11px;border:0;background:transparent;color:#666;font-size:12px;font-weight:800;letter-spacing:1.5px;border-radius:9px;cursor:pointer;text-transform:uppercase;transition:.2s}
-.tab.active{color:#000;background:linear-gradient(90deg,#ffb84d,#ff8c00);box-shadow:0 4px 20px rgba(255,184,77,.3)}
-.field{position:relative;margin-bottom:12px}
-.field i{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#444;font-size:14px}
-.field input{width:100%;padding:14px 16px 14px 42px;border-radius:11px;border:1px solid #1f1f1f;background:#0f0f0f;color:#fff;font-size:14px;outline:none;transition:.2s}
-.field input:focus{border-color:#ffb84d;box-shadow:0 0 0 3px rgba(255,184,77,.1)}
-.btn{width:100%;margin-top:6px;padding:15px;border:0;border-radius:11px;cursor:pointer;font-size:13px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:#000;background:linear-gradient(90deg,#ffb84d,#ff8c00);box-shadow:0 10px 30px rgba(255,184,77,.25);transition:.2s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(255,184,77,.4)}
-.err{min-height:16px;text-align:center;margin-top:10px;color:#ff4d4d;font-size:12px;font-weight:700}
-.foot{margin-top:22px;padding-top:16px;border-top:1px solid #1a1a1a;text-align:center;color:#444;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:600}
-#confirm-field{display:none}
-/* Smoky black and warm bone sign-in */
-:root{--smoke:#11120d;--olive:#565449;--bone:#d8cfbc;--floral:#fffbf4}
-html,body{background:radial-gradient(ellipse at 12% 8%,rgba(86,84,73,.5),transparent 43%),radial-gradient(ellipse at 92% 92%,rgba(123,130,100,.18),transparent 38%),linear-gradient(145deg,#11120d,#24241e 55%,#171811);color:var(--floral)}
-.card{max-width:430px;padding:38px 34px;border-radius:24px;background:linear-gradient(145deg,rgba(86,84,73,.58),rgba(24,25,19,.9));border:1px solid rgba(216,207,188,.22);box-shadow:0 32px 90px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.08);backdrop-filter:blur(22px);animation:loginIn .6s cubic-bezier(.2,.8,.2,1) both}
-.logo-box{background:linear-gradient(135deg,#a0a58a,#d8cfbc);color:#171811;box-shadow:0 10px 30px rgba(160,165,138,.24)}.brand-name{color:#fffbf4}.brand-sub{color:#c2beaf}
-.tabs{background:rgba(17,18,13,.52);border-color:rgba(216,207,188,.17)}.tab{color:#b8b5a9}.tab.active{color:#171811;background:linear-gradient(110deg,#a0a58a,#d8cfbc);box-shadow:0 5px 18px rgba(160,165,138,.2)}
-.field i{color:#aaa797}.field input{background:rgba(17,18,13,.62);border-color:rgba(216,207,188,.2);color:#fffbf4}.field input::placeholder{color:#8e8d82}.field input:focus{border-color:#a0a58a;box-shadow:0 0 0 3px rgba(160,165,138,.13)}
-.btn{color:#171811;background:linear-gradient(110deg,#a0a58a,#d8cfbc);box-shadow:0 10px 28px rgba(160,165,138,.19)}.btn:hover{box-shadow:0 14px 36px rgba(160,165,138,.28)}.foot{border-color:rgba(216,207,188,.16);color:#a9a697}
-@keyframes loginIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
-@media(max-width:480px){.card{padding:30px 23px;border-radius:21px}}
-/* Shared espresso / olive / emerald / violet palette */
-:root{--olive:#9b8045;--gold:#c9bd7b;--gold-light:#e3d89b;--emerald:#54dda0;--violet:#a887ff;--espresso:#120f0a}
-html,body{background:radial-gradient(ellipse at 13% 5%,rgba(164,143,77,.2),transparent 42%),radial-gradient(ellipse at 87% 90%,rgba(109,70,184,.11),transparent 36%),linear-gradient(145deg,#100d08,#1c160e 55%,#100d08);color:#f3eddc}
-.card{background:linear-gradient(145deg,rgba(48,37,23,.84),rgba(20,16,11,.95));border-color:rgba(229,214,166,.18);box-shadow:0 32px 90px rgba(0,0,0,.52),inset 0 1px rgba(255,248,221,.07);backdrop-filter:blur(24px)}.logo-box{background:linear-gradient(140deg,#49351b,#9b8045 62%,#c9bd7b);color:#fff4d0;box-shadow:0 10px 30px rgba(189,158,82,.2)}.brand-name{color:#f3eddc}.brand-sub{color:#b9ad8c}
-.tabs{background:rgba(12,9,6,.58);border-color:rgba(229,214,166,.15)}.tab{color:#a99d7d}.tab.active{color:#21180d;background:linear-gradient(110deg,#b09a59,#d3c580);box-shadow:0 5px 18px rgba(187,154,76,.2)}.field i{color:#b9ad8c}.field input{background:rgba(12,9,6,.72);border-color:rgba(229,214,166,.16);color:#f3eddc}.field input:focus{border-color:#c9bd7b;box-shadow:0 0 0 3px rgba(201,189,123,.12)}.btn{background:linear-gradient(110deg,#80653b,#b09a59 56%,#d3c580);color:#21180d;box-shadow:0 10px 28px rgba(187,154,76,.18)}.btn:hover{box-shadow:0 14px 36px rgba(187,154,76,.28)}.foot{border-color:rgba(229,214,166,.14);color:#a99d7d}.err{color:#e4a293}
-.logo-box{overflow:hidden;background:#080706}.logo-box img{display:block;width:100%;height:100%;object-fit:contain;padding:1px;background:#080706}
-:root{--legacy-cyan:#4bd8d0;--legacy-blue:#71aaff;--accent-violet:#a887ff}
-html,body{background:radial-gradient(ellipse at 84% 13%,rgba(61,134,219,.12),transparent 32%),radial-gradient(ellipse at 9% 86%,rgba(52,192,181,.08),transparent 30%),radial-gradient(ellipse at 87% 90%,rgba(109,70,184,.11),transparent 36%),radial-gradient(ellipse at 13% 5%,rgba(164,143,77,.2),transparent 42%),linear-gradient(145deg,#100d08,#1c160e 55%,#100d08)}
-.card{border-color:rgba(229,214,166,.18);box-shadow:0 32px 90px rgba(0,0,0,.52),inset 0 1px rgba(255,248,221,.07),0 0 36px rgba(75,216,208,.035)}.logo-box{overflow:hidden;background:#080706}.logo-box img{display:block;width:100%;height:100%;object-fit:contain;padding:1px;background:#080706}
-.tab.active{background:linear-gradient(105deg,#80653b,#b09a59 38%,#c9bd7b 64%,#4dbaa9 100%)}.btn{background:linear-gradient(105deg,#80653b 0%,#b09a59 32%,#c9bd7b 58%,#4dbaa9 82%,#71aaff 100%);box-shadow:0 10px 28px rgba(187,154,76,.18),0 0 24px rgba(75,216,208,.07)}.field input:focus{border-color:#4bd8d0;box-shadow:0 0 0 3px rgba(75,216,208,.12)}.logo-box{box-shadow:0 10px 30px rgba(189,158,82,.2),0 0 22px rgba(168,135,255,.09)}.foot{border-color:rgba(75,216,208,.14)}
-:root{--bg:#11120d;--panel:#24241e;--olive:#565449;--bone:#d8cfbc;--floral:#fffbf4;--line:rgba(216,207,188,.2)}
-html,body{background:radial-gradient(ellipse at 14% 6%,rgba(86,84,73,.34),transparent 42%),radial-gradient(ellipse at 90% 90%,rgba(216,207,188,.08),transparent 34%),linear-gradient(145deg,#11120d,#1b1c16 56%,#11120d);color:#fffbf4}
-.card{background:linear-gradient(145deg,rgba(86,84,73,.38),rgba(25,26,20,.96));border-color:rgba(216,207,188,.2);box-shadow:0 32px 90px rgba(0,0,0,.52),inset 0 1px rgba(255,251,244,.06)}.logo-box{background:#11120d;box-shadow:0 10px 30px rgba(216,207,188,.13)}.logo-box img{object-fit:cover;object-position:center 48%;padding:0;transform:scale(1.06)}.brand-name{color:#fffbf4}.brand-sub,.foot{color:#c4c0b3}.tabs{background:rgba(17,18,13,.65);border-color:rgba(216,207,188,.18)}.tab{color:#aaa99f}.tab.active{color:#11120d;background:linear-gradient(135deg,#d8cfbc,#fffbf4);box-shadow:0 5px 18px rgba(216,207,188,.17)}.field i{color:#c4c0b3}.field input{background:rgba(17,18,13,.82);border-color:rgba(216,207,188,.2);color:#fffbf4}.field input:focus{border-color:#d8cfbc;box-shadow:0 0 0 3px rgba(216,207,188,.12)}.btn{background:linear-gradient(135deg,#d8cfbc,#fffbf4);color:#11120d;box-shadow:0 10px 28px rgba(216,207,188,.18)}.btn:hover{box-shadow:0 14px 36px rgba(216,207,188,.25)}.foot{border-color:rgba(216,207,188,.16)}
-/* Unified smoky glass button finish */
-button, input[type="button"], input[type="submit"] {
-  background: linear-gradient(135deg, rgba(216,207,188,.13), rgba(86,84,73,.34)) !important;
-  color: #fffbf4;
-  border: 1px solid rgba(255,251,244,.22) !important;
-  box-shadow: inset 0 1px 0 rgba(255,251,244,.12), 0 8px 22px rgba(0,0,0,.18);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  transition: transform .22s ease, background .22s ease, border-color .22s ease, box-shadow .22s ease;
+
+.logo {
+    width:70px;
+    height:70px;
+    margin:0 auto 17px;
+    border-radius:21px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:25px;
+    font-weight:900;
+    letter-spacing:-2px;
+    color:white;
+    background:linear-gradient(135deg,#6366f1,#a855f7);
+    box-shadow:0 10px 35px rgba(99,102,241,.3);
 }
-button:hover:not(:disabled), input[type="button"]:hover, input[type="submit"]:hover {
-  background: linear-gradient(135deg, rgba(255,251,244,.2), rgba(216,207,188,.16)) !important;
-  border-color: rgba(255,251,244,.43) !important;
-  box-shadow: inset 0 1px 0 rgba(255,251,244,.2), 0 10px 28px rgba(216,207,188,.12);
-  transform: translateY(-1px);
+
+.brand h1 {
+    font-size:25px;
+    font-weight:900;
+    letter-spacing:1.5px;
 }
-button:active:not(:disabled), input[type="button"]:active, input[type="submit"]:active { transform: translateY(0) scale(.98); }
-button:disabled { opacity: .55; cursor: not-allowed; }
-.btn-gold, .lg-btn, .launch-btn, .btn-restart, .notice-btn, .btn.primary {
-  background: linear-gradient(135deg, rgba(255,251,244,.9), rgba(216,207,188,.72)) !important;
-  color: #171811 !important;
-  border-color: rgba(255,251,244,.72) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.72), 0 9px 26px rgba(216,207,188,.17);
+
+.brand p {
+    margin-top:9px;
+    color:var(--muted);
+    font-size:11px;
+    letter-spacing:1.5px;
 }
-.btn-violet, .btn-stop, .btn-squad, .nav-btn, .tab, .copy, .copy-small, .password-toggle, .btn-act, .btn-details, .btn-delete, .btn-danger, .btn.danger {
-  background: linear-gradient(135deg, rgba(86,84,73,.46), rgba(17,18,13,.62)) !important;
-  color: #fffbf4;
+
+.card {
+    background:rgba(17,21,30,.94);
+    border:1px solid var(--border);
+    border-radius:23px;
+    padding:30px 25px;
+    box-shadow:0 25px 80px rgba(0,0,0,.35);
+    backdrop-filter:blur(15px);
 }
-.btn-delete, .btn-danger, .btn.danger { border-color: rgba(187,129,116,.38) !important; color: #e8b2a5; }
-/* Clear, high-contrast login controls */
-.tabs{gap:8px;padding:5px;background:rgba(12,12,10,.9);border:1px solid rgba(216,207,188,.3);box-shadow:inset 0 1px 5px rgba(0,0,0,.5)}
-.tabs .tab{min-height:42px;border-radius:9px!important;background:rgba(86,84,73,.24)!important;border:1px solid rgba(216,207,188,.32)!important;color:#e7e1d5!important;box-shadow:none!important;letter-spacing:1.2px;font-size:11px}
-.tabs .tab:hover{background:rgba(216,207,188,.14)!important;border-color:rgba(255,251,244,.55)!important;color:#fffbf4!important;transform:translateY(-1px)}
-.tabs .tab.active{background:linear-gradient(135deg,#fffbf4,#d8cfbc)!important;border-color:#fffbf4!important;color:#171811!important;box-shadow:0 4px 16px rgba(216,207,188,.24),inset 0 1px rgba(255,255,255,.8)!important}
-form .btn#submit-btn{min-height:50px;margin-top:12px;border:1px solid rgba(255,251,244,.86)!important;border-radius:12px;background:linear-gradient(135deg,#fffbf4 0%,#d8cfbc 58%,#c3b99f 100%)!important;color:#171811!important;font-size:13px;font-weight:900;letter-spacing:1.5px;box-shadow:0 10px 26px rgba(216,207,188,.2),inset 0 1px rgba(255,255,255,.9)!important}
-form .btn#submit-btn:hover{background:linear-gradient(135deg,#fff 0%,#e6dfd0 58%,#d8cfbc 100%)!important;box-shadow:0 13px 32px rgba(216,207,188,.3),inset 0 1px rgba(255,255,255,.95)!important;transform:translateY(-2px)}
-form .btn#submit-btn i{margin-right:7px}
-/* Brighter, lively smoky-olive login theme */
-body{background:radial-gradient(ellipse at 18% 10%,rgba(154,150,131,.34),transparent 42%),radial-gradient(ellipse at 84% 82%,rgba(216,207,188,.16),transparent 35%),radial-gradient(ellipse at 68% 8%,rgba(192,198,166,.12),transparent 28%),linear-gradient(145deg,#171811,#292a22 52%,#171811);background-size:150% 150%;animation:loginGlow 18s ease-in-out infinite alternate}
-body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,rgba(216,207,188,.08),transparent 55%);animation:loginHalo 8s ease-in-out infinite alternate}
-.card{background:linear-gradient(145deg,rgba(86,84,73,.67),rgba(32,33,26,.94));border-color:rgba(255,251,244,.3);box-shadow:0 32px 90px rgba(0,0,0,.42),inset 0 1px rgba(255,251,244,.13),0 0 42px rgba(216,207,188,.07)}
-.logo-box{border:1px solid rgba(255,251,244,.42);box-shadow:0 0 25px rgba(216,207,188,.2)}
-.field input{background:rgba(17,18,13,.74);border-color:rgba(216,207,188,.32)}.field input:focus{border-color:#fffbf4;box-shadow:0 0 0 3px rgba(216,207,188,.2),0 0 18px rgba(216,207,188,.1)}
-.foot{color:#d8cfbc;border-color:rgba(255,251,244,.2)}
-@keyframes loginGlow{from{background-position:0% 0%}to{background-position:100% 100%}}@keyframes loginHalo{from{opacity:.45;transform:scale(.96)}to{opacity:1;transform:scale(1.04)}}
-/* Smoky-black card surfaces */
-.card{background:linear-gradient(145deg,#24241e 0%,#171811 54%,#11120d 100%)!important;border-color:rgba(216,207,188,.3);box-shadow:0 32px 90px rgba(0,0,0,.58),inset 0 1px rgba(255,251,244,.11),0 0 34px rgba(216,207,188,.045)}
-/* Mobile login layout */
-@media(max-width:600px){
-  body{min-height:100svh;padding: max(18px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom))}
-  .card{width:min(100%,430px);padding:clamp(24px,7vw,32px) clamp(18px,6vw,26px);border-radius:22px}
-  .logo-row{gap:11px;margin-bottom:22px}.logo-box{width:48px;height:48px;flex:0 0 48px;border-radius:14px}
-  .brand-name{font-size:clamp(17px,5vw,20px);letter-spacing:1.2px}.brand-sub{font-size:9px;letter-spacing:1.4px}
-  .tabs{gap:7px;margin-bottom:18px}.tabs .tab{min-height:46px;padding:10px 8px;font-size:11px}
-  .field{margin-bottom:11px}.field input{min-height:48px;font-size:16px}
-  form .btn#submit-btn{min-height:52px;margin-top:10px}
-  .foot{margin-top:19px;padding-top:14px;font-size:9px;letter-spacing:1.15px}
+
+.card h2 {
+    font-size:23px;
+    font-weight:800;
+    margin-bottom:8px;
+}
+
+.subtitle {
+    font-size:13px;
+    color:var(--muted);
+    margin-bottom:27px;
+    line-height:1.6;
+}
+
+.field {
+    margin-bottom:17px;
+}
+
+.field label {
+    display:block;
+    font-size:12px;
+    font-weight:700;
+    color:#cbd5e1;
+    margin-bottom:9px;
+}
+
+.field input {
+    width:100%;
+    height:49px;
+    border:1px solid var(--border);
+    border-radius:12px;
+    outline:none;
+    background:#0b0f17;
+    color:white;
+    padding:0 15px;
+    font-size:14px;
+    font-family:inherit;
+    transition:.2s;
+}
+
+.field input:focus {
+    border-color:var(--accent);
+    box-shadow:0 0 0 3px rgba(167,139,250,.1);
+}
+
+.field input::placeholder {
+    color:#596273;
+}
+
+.submit-btn {
+    width:100%;
+    height:51px;
+    border:none;
+    border-radius:12px;
+    margin-top:8px;
+    color:white;
+    font-size:14px;
+    font-weight:800;
+    font-family:inherit;
+    cursor:pointer;
+    background:linear-gradient(120deg,#6366f1,#9333ea);
+    box-shadow:0 8px 25px rgba(99,102,241,.22);
+    transition:.2s;
+}
+
+.submit-btn:hover {
+    transform:translateY(-2px);
+    filter:brightness(1.12);
+}
+
+.submit-btn:disabled {
+    opacity:.6;
+    cursor:not-allowed;
+    transform:none;
+}
+
+.switch {
+    text-align:center;
+    margin-top:23px;
+    color:var(--muted);
+    font-size:13px;
+}
+
+.switch button {
+    background:none;
+    border:none;
+    color:var(--accent);
+    font-weight:800;
+    font-size:13px;
+    cursor:pointer;
+    margin-left:4px;
+}
+
+.message {
+    display:none;
+    padding:12px 14px;
+    margin-bottom:17px;
+    border-radius:10px;
+    font-size:12px;
+    line-height:1.5;
+}
+
+.message.error {
+    display:block;
+    color:#fecdd3;
+    background:rgba(244,63,94,.1);
+    border:1px solid rgba(244,63,94,.2);
+}
+
+.message.success {
+    display:block;
+    color:#a7f3d0;
+    background:rgba(16,185,129,.1);
+    border:1px solid rgba(16,185,129,.2);
+}
+
+.footer {
+    text-align:center;
+    margin-top:24px;
+    font-size:10px;
+    color:#647084;
+    letter-spacing:1px;
+    font-family:"JetBrains Mono",monospace;
+}
+
+.hidden {
+    display:none!important;
+}
+
+@media(max-width:420px) {
+    .card {
+        padding:25px 19px;
+    }
+
+    .brand h1 {
+        font-size:22px;
+    }
 }
 </style>
 </head>
+
 <body>
-<div class="card">
-    <div class="logo-row">
-        <div class="logo-box"><img src="../assets/guild-emblem.png" alt=""></div>
-        <div>
-            <div class="brand-name">JXE GLORY</div>
-            <div class="brand-sub">Bot Control Panel</div>
-        </div>
+
+<div class="container">
+
+    <div class="brand">
+        <div class="logo">JX</div>
+        <h1>JIHAD X GLORY</h1>
+        <p>LIVE INDEXER & CONTROL CENTER</p>
     </div>
 
-    <div class="tabs">
-        <button class="tab active" onclick="switchTab('login',this)">Login</button>
-        <button class="tab" onclick="switchTab('register',this)">Sign Up</button>
+    <div class="card">
+
+        <h2 id="formTitle">Welcome Back</h2>
+
+        <p class="subtitle" id="formSubtitle">
+            Login to access your Jihad X Glory control panel.
+        </p>
+
+        <div id="message" class="message"></div>
+
+        <form id="authForm">
+
+            <div class="field hidden" id="usernameField">
+                <label for="username">USERNAME</label>
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Enter username"
+                    autocomplete="username"
+                >
+            </div>
+
+            <div class="field">
+                <label for="email">EMAIL ADDRESS</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <div class="field">
+                <label for="password">PASSWORD</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
+
+            <div class="field hidden" id="confirmField">
+                <label for="confirmPassword">CONFIRM PASSWORD</label>
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="Confirm your password"
+                    autocomplete="new-password"
+                >
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">
+                LOGIN TO DASHBOARD
+            </button>
+
+        </form>
+
+        <div class="switch">
+            <span id="switchText">Don't have an account?</span>
+            <button type="button" id="switchBtn">
+                Create Account
+            </button>
+        </div>
+
     </div>
 
-    <form onsubmit="submitForm(event)">
-        <div class="field"><i class="fa-solid fa-user"></i>
-            <input id="username" type="text" placeholder="Username" autocomplete="off" required>
-        </div>
-        <div class="field"><i class="fa-solid fa-lock"></i>
-            <input id="password" type="password" placeholder="Password" autocomplete="off" required>
-        </div>
-        <div class="field" id="confirm-field"><i class="fa-solid fa-lock"></i>
-            <input id="confirm" type="password" placeholder="Confirm Password" autocomplete="off">
-        </div>
-        <div id="err" class="err"></div>
-        <button class="btn" type="submit" id="submit-btn">
-            <i class="fa-solid fa-right-to-bracket"></i> Sign In
-        </button>
-    </form>
+    <div class="footer">
+        JIHAD X GLORY SYSTEM • SECURE ACCESS
+    </div>
 
-    <div class="foot">JXE BR RANK GLORY SYSTEM</div>
 </div>
 
 <script>
+const API_BASE = window.location.origin;
+
 let mode = "login";
 
-function switchTab(m, btn){
-    mode = m;
-    document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
-    btn.classList.add("active");
-    document.getElementById("submit-btn").innerHTML = m === "login"
-        ? '<i class="fa-solid fa-right-to-bracket"></i> Sign In'
-        : '<i class="fa-solid fa-user-plus"></i> Create Account';
-    document.getElementById("confirm-field").style.display = m === "register" ? "block" : "none";
-    document.getElementById("err").innerText = "";
-    document.getElementById("confirm").value = "";
+const authForm = document.getElementById("authForm");
+const messageBox = document.getElementById("message");
+const submitBtn = document.getElementById("submitBtn");
+
+const usernameField = document.getElementById("usernameField");
+const confirmField = document.getElementById("confirmField");
+
+const usernameInput = document.getElementById("username");
+const emailInput = document.getElementById("email");
+const passwordInput = document.getElementById("password");
+const confirmInput = document.getElementById("confirmPassword");
+
+function showMessage(message,type="error") {
+    messageBox.textContent = message;
+    messageBox.className = "message " + type;
 }
 
-async function submitForm(e){
-    e.preventDefault();
-    const username = document.getElementById("username").value.trim();
-    const password = document.getElementById("password").value;
-    const err = document.getElementById("err");
-    err.innerText = "";
+function clearMessage() {
+    messageBox.textContent = "";
+    messageBox.className = "message";
+}
 
-    if(mode === "register"){
-        const confirm = document.getElementById("confirm").value;
-        if(password !== confirm){
-            err.innerText = "❌ Password doesn't match!";
+function switchMode() {
+    clearMessage();
+
+    mode = mode === "login" ? "register" : "login";
+
+    const isRegister = mode === "register";
+
+    document.getElementById("formTitle").textContent =
+        isRegister ? "Create Account" : "Welcome Back";
+
+    document.getElementById("formSubtitle").textContent =
+        isRegister
+        ? "Create your account to access Jihad X Glory."
+        : "Login to access your Jihad X Glory control panel.";
+
+    document.getElementById("switchText").textContent =
+        isRegister
+        ? "Already have an account?"
+        : "Don't have an account?";
+
+    document.getElementById("switchBtn").textContent =
+        isRegister ? "Login" : "Create Account";
+
+    submitBtn.textContent =
+        isRegister ? "CREATE ACCOUNT" : "LOGIN TO DASHBOARD";
+
+    usernameField.classList.toggle("hidden",!isRegister);
+    confirmField.classList.toggle("hidden",!isRegister);
+
+    usernameInput.required = isRegister;
+    confirmInput.required = isRegister;
+
+    usernameInput.value = "";
+    confirmInput.value = "";
+    passwordInput.value = "";
+
+    passwordInput.autocomplete =
+        isRegister ? "new-password" : "current-password";
+}
+
+document.getElementById("switchBtn")
+    .addEventListener("click",switchMode);
+
+async function sendRequest(endpoint,data) {
+
+    const response = await fetch(API_BASE + endpoint,{
+        method:"POST",
+        credentials:"same-origin",
+        headers:{
+            "Content-Type":"application/json",
+            "Accept":"application/json"
+        },
+        body:JSON.stringify(data)
+    });
+
+    let result;
+
+    try {
+        result = await response.json();
+    } catch(error) {
+        throw new Error("Server returned an invalid response.");
+    }
+
+    if(!response.ok || result.ok === false) {
+        throw new Error(
+            result.error ||
+            result.message ||
+            "Request failed. Please try again."
+        );
+    }
+
+    return result;
+}
+
+authForm.addEventListener("submit",async function(event) {
+
+    event.preventDefault();
+    clearMessage();
+
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+
+    if(!email || !password) {
+        showMessage("Please enter your email and password.");
+        return;
+    }
+
+    if(mode === "register") {
+
+        const username = usernameInput.value.trim();
+        const confirmPassword = confirmInput.value;
+
+        if(!username) {
+            showMessage("Please enter a username.");
+            return;
+        }
+
+        if(password.length < 6) {
+            showMessage("Password must be at least 6 characters.");
+            return;
+        }
+
+        if(password !== confirmPassword) {
+            showMessage("Passwords do not match.");
             return;
         }
     }
 
-    try{
-        const r = await fetch("/api/auth/" + mode, {
-            method:"POST", headers:{"Content-Type":"application/json"},
-            body: JSON.stringify({username, password})
-        });
-        const d = await r.json();
-        if(d.ok){
-            if(mode === "register"){
-                const r2 = await fetch("/api/auth/login", {
-                    method:"POST", headers:{"Content-Type":"application/json"},
-                    body: JSON.stringify({username, password})
-                });
-                const d2 = await r2.json();
-                if(d2.ok){ location.href = "/dashboard"; return; }
-            } else {
-                location.href = "/dashboard"; return;
-            }
+    submitBtn.disabled = true;
+    submitBtn.textContent = "PLEASE WAIT...";
+
+    try {
+
+        if(mode === "register") {
+
+            await sendRequest("/api/auth/register",{
+                username:usernameInput.value.trim(),
+                email:email,
+                password:password
+            });
+
+            showMessage(
+                "Account created successfully. Logging in...",
+                "success"
+            );
+
+            await sendRequest("/api/auth/login",{
+                email:email,
+                password:password
+            });
+
+        } else {
+
+            await sendRequest("/api/auth/login",{
+                email:email,
+                password:password
+            });
+
         }
-        err.innerText = d.error || "Failed";
-    }catch(ex){ err.innerText = "Network error"; }
-}
+
+        showMessage("Login successful! Redirecting...","success");
+
+        window.location.href = "/dashboard";
+
+    } catch(error) {
+
+        showMessage(
+            error.message || "Network error. Check your connection."
+        );
+
+        submitBtn.disabled = false;
+
+        submitBtn.textContent =
+            mode === "register"
+            ? "CREATE ACCOUNT"
+            : "LOGIN TO DASHBOARD";
+    }
+
+});
 </script>
+
 </body>
 </html>
